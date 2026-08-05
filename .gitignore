@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.next/
+.vercel/
+tsconfig.tsbuildinfo
+
+# Secrets. Only .env.example (placeholders, no values) is committed.
+.env
+.env.local
+
+# Local editor settings.
+.vscode/
+
+*.md
+
+# Provided evaluation audio and labels are AutoAce's data and are deliberately not committed.
+Samples/
+
+# Temporary validation run logs. These can contain transcribed customer speech.
+tmp-*.txt
+experiment-*.txt

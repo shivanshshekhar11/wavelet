@@ -1,0 +1,37 @@
+{
+  "name": "autoace-wavelet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AutoAce voice tone and background-noise technical trial",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "check": "tsc --noEmit",
+    "validate:emotion": "node --env-file=.env.local --import tsx scripts/validate-emotion.ts",
+    "validate:groq-text": "node --env-file=.env.local --import tsx scripts/validate-groq-text-emotion.ts",
+    "validate:dsp": "node --import tsx scripts/validate-dsp.ts",
+    "validate:pipeline": "node --env-file=.env.local --import tsx scripts/validate-pipeline.ts",
+    "experiment:emotion": "node --env-file=.env.local --import tsx scripts/experiment-emotion-configs.ts",
+    "experiment:labels": "node --env-file=.env.local --import tsx scripts/experiment-label-semantics.ts"
+  },
+  "dependencies": {
+    "@google/genai": "2.15.0",
+    "jszip": "3.10.1",
+    "next": "16.3.0",
+    "ogg-opus-decoder": "1.7.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "26.1.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "tsx": "4.23.5",
+    "typescript": "7.0.2"
+  }
+}
