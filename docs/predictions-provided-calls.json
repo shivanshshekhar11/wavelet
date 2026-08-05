@@ -1,0 +1,35 @@
+{
+  "call_001.ogg": {
+    "emotional_tone": "neutral",
+    "emotional_intensity": "low",
+    "background_noise_present": false,
+    "background_noise_type": "",
+    "background_noise_severity": "none",
+    "audio_quality": "clear",
+    "speaker_overlap_present": false,
+    "long_silence_present": false,
+    "confidence": 0.65
+  },
+  "call_002.ogg": {
+    "emotional_tone": "upset",
+    "emotional_intensity": "medium",
+    "background_noise_present": true,
+    "background_noise_type": "television or background speech",
+    "background_noise_severity": "medium",
+    "audio_quality": "clear",
+    "speaker_overlap_present": false,
+    "long_silence_present": false,
+    "confidence": 0.75
+  },
+  "call_003.ogg": {
+    "emotional_tone": "neutral",
+    "emotional_intensity": "low",
+    "background_noise_present": true,
+    "background_noise_type": "sharp static",
+    "background_noise_severity": "medium",
+    "audio_quality": "clear",
+    "speaker_overlap_present": false,
+    "long_silence_present": false,
+    "confidence": 0.8
+  }
+}

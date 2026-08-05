@@ -234,10 +234,23 @@ function isThinkingUnsupported(error: unknown): boolean {
 }
 
 /**
- * Requests reasoning, and falls back once if the configured model rejects it. Older models
- * such as the gemini-2.5 family return HTTP 400 for thinkingLevel; degrading to a working
- * request beats failing an entire batch on a model-configuration mismatch. The caller is told
- * which path ran via reasoningEnabled.
+ * Reasoning depth is capped at MINIMAL, and this is a cost-correctness decision rather than a
+ * quality compromise.
+ *
+ * `thinkingLevel` is a ceiling the model may fill as it chooses, not a fixed budget, and
+ * reasoning tokens bill at the output rate. Measured at HIGH, one 35-second clip consumed most of
+ * 7,205 reasoning tokens and cost $0.032 per audio-minute — over 10x the $0.003 ceiling — while a
+ * neighbouring clip in the same batch cost $0.0013. That variance makes the hard cost ceiling
+ * unenforceable at HIGH.
+ *
+ * Nothing that makes the output auditable is lost: `customer_identification` and `evidence` are
+ * *schema* fields, so the model still has to identify the customer and cite vocal delivery before
+ * it can emit a label. Reasoning depth also showed no measured accuracy benefit across the
+ * configuration sweep (see docs/technical-memo.md).
+ *
+ * Falls back once without reasoning if a model rejects the parameter outright (the gemini-2.5
+ * family returns HTTP 400), so a model mismatch degrades instead of failing a whole batch. The
+ * caller learns which path ran via `reasoningEnabled`.
  */
 async function generateWithReasoningFallback(
   client: GoogleGenAI,
@@ -256,7 +269,7 @@ async function generateWithReasoningFallback(
       response: await client.models.generateContent({
         model,
         contents,
-        config: { ...baseConfig, thinkingConfig: { thinkingLevel: ThinkingLevel.HIGH } },
+        config: { ...baseConfig, thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL } },
       }),
       reasoningEnabled: true,
     };

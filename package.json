@@ -17,7 +17,8 @@
     "validate:dsp": "node --import tsx scripts/validate-dsp.ts",
     "validate:pipeline": "node --env-file=.env.local --import tsx scripts/validate-pipeline.ts",
     "experiment:emotion": "node --env-file=.env.local --import tsx scripts/experiment-emotion-configs.ts",
-    "experiment:labels": "node --env-file=.env.local --import tsx scripts/experiment-label-semantics.ts"
+    "experiment:labels": "node --env-file=.env.local --import tsx scripts/experiment-label-semantics.ts",
+    "report:validation": "node --env-file=.env.local --import tsx scripts/report-validation.ts"
   },
   "dependencies": {
     "@google/genai": "2.15.0",

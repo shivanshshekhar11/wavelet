@@ -11,7 +11,10 @@ tsconfig.tsbuildinfo
 # Local editor settings.
 .vscode/
 
-*.md
+AGENTS.md
+plan.md
+worklog.md
+brief.md
 
 # Provided evaluation audio and labels are AutoAce's data and are deliberately not committed.
 Samples/
